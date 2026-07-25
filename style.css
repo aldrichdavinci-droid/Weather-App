@@ -1,0 +1,373 @@
+/* ==========================================================================
+   1. VARIABLES & THEME TOKENS
+   ========================================================================== */
+:root {
+  --primary-color: #3b82f6;
+  --primary-hover: #2563eb;
+  /* Default Gradient */
+  --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --error-color: #ef4444;
+
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --transition: all 0.3s ease;
+
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Dynamic Dynamic Themes */
+body.theme-clear {
+  --bg-gradient: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+}
+body.theme-clouds {
+  --bg-gradient: linear-gradient(135deg, #334155 0%, #64748b 100%);
+}
+body.theme-rain {
+  --bg-gradient: linear-gradient(135deg, #1e293b 0%, #475569 100%);
+}
+body.theme-snow {
+  --bg-gradient: linear-gradient(135deg, #475569 0%, #94a3b8 100%);
+}
+body.theme-thunderstorm {
+  --bg-gradient: linear-gradient(135deg, #0f172a 0%, #312e81 100%);
+}
+
+/* ==========================================================================
+   2. GLOBAL RESET & LAYOUT
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  line-height: 1.5;
+  transition: background 0.5s ease;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 480px;
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================================================
+   3. UNIT TOGGLE CONTROL
+   ========================================================================== */
+.unit-toggle-container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.unit-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.toggle-switch {
+  display: flex;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 2px;
+}
+
+.unit-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 4px 10px;
+  border-radius: 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.unit-btn.active {
+  background: var(--primary-color);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   4. SEARCH BAR SECTION
+   ========================================================================== */
+.search-box {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+  font-size: 1rem;
+  outline: none;
+  transition: var(--transition);
+}
+
+.search-box input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-box input:focus {
+  border-color: var(--primary-color);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+#locationBtn {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+#locationBtn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--primary-color);
+}
+
+.search-box button#searchBtn {
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: var(--primary-color);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.search-box button#searchBtn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   5. RECENT SEARCHES CHIPS
+   ========================================================================== */
+.recent-searches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.chip {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--card-border);
+  color: var(--text-main);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.chip:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--primary-color);
+  transform: translateY(-1px);
+}
+
+.clear-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 6px 8px;
+  margin-left: auto;
+}
+
+.clear-btn:hover {
+  color: var(--error-color);
+}
+
+/* ==========================================================================
+   6. CURRENT WEATHER DISPLAY
+   ========================================================================== */
+#weather {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+#weather h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+
+.local-time {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+#weather img.weather-icon {
+  width: 100px;
+  height: 100px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+  margin: -10px 0;
+}
+
+.temp {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.desc {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  text-transform: capitalize;
+  margin-bottom: 24px;
+}
+
+.details {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  margin-bottom: 28px;
+}
+
+.details span {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   7. 5-DAY FORECAST SECTION
+   ========================================================================== */
+.forecast-section {
+  width: 100%;
+  border-top: 1px solid var(--card-border);
+  padding-top: 20px;
+}
+
+.forecast-section h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.forecast-day {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  padding: 12px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  transition: var(--transition);
+}
+
+.forecast-day:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.forecast-day img {
+  width: 40px;
+  height: 40px;
+}
+
+.forecast-day span:first-child {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.forecast-day span:last-child {
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   8. STATES & RESPONSIVE DESIGN
+   ========================================================================== */
+.placeholder-text {
+  color: var(--text-muted);
+  padding: 20px 0;
+}
+
+.spinner {
+  padding: 20px;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.error-msg {
+  color: var(--error-color);
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  padding: 12px;
+  border-radius: var(--radius-md);
+  width: 100%;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 420px) {
+  .app-container {
+    padding: 24px 16px;
+  }
+
+  .forecast-grid {
+    grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+  }
+
+  .temp {
+    font-size: 2.8rem;
+  }
+}

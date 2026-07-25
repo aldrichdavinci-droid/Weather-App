@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Application</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <main class="app-container">
+    <!-- Unit Toggle Control -->
+    <div class="unit-toggle-container">
+      <span class="unit-label">Units:</span>
+      <div class="toggle-switch">
+        <button id="unitCelsius" class="unit-btn active">°C</button>
+        <button id="unitFahrenheit" class="unit-btn">°F</button>
+      </div>
+    </div>
+
+    <!-- Search Controls -->
+    <div class="search-box">
+      <input type="text" id="city" placeholder="Enter city name..." autocomplete="off">
+      <button id="locationBtn" title="Use Current Location">📍</button>
+      <button id="searchBtn">Search</button>
+    </div>
+
+    <!-- Recent Search Chips -->
+    <div id="recentSearches" class="recent-searches"></div>
+
+    <!-- Dynamic Weather Content Display -->
+    <section id="weather">
+      <div class="placeholder-text">
+        <p>🌍 Enter a city name or use location to view weather.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
